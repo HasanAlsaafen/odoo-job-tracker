@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="job_application_view_list" model="ir.ui.view">
+        <field name="name">job.application.list</field>
+        <field name="model">job.application</field>
+        <field name="arch" type="xml">
+            <tree string="Job Applications">
+                <field name="company_name" />
+                <field name="position" />
+                <field name="location" />
+                <field name="state" />
+                <field name="date_applied" />
+                <field name="salary_expectation" />
+                <field name="days_since_applied" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="job_application_view_form" model="ir.ui.view">
+        <field name="name">job.application.form</field>
+        <field name="model">job.application</field>
+        <field name="arch" type="xml">
+            <form string="Job Application">
+                <header>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="applied,interview,technical,offer,rejected" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_name" />
+                            <field name="position" />
+                            <field name="location" />
+                            <field name="job_url" />
+                        </group>
+                        <group>
+                            <field name="state" />
+                            <field name="date_applied" />
+                            <field name="salary_expectation" />
+                            <field name="days_since_applied" readonly="1" />
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="job_application_view_kanban" model="ir.ui.view">
+        <field name="name">job.application.kanban</field>
+        <field name="model">job.application</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="company_name" />
+                <field name="position" />
+                <field name="location" />
+                <field name="state" />
+                <field name="date_applied" />
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <strong>
+                                    <field name="position" />
+                                </strong>
+                                <div>
+                                    <field name="company_name" />
+                                </div>
+                                <div>
+                                    <field name="location" />
+                                </div>
+                                <div>
+                                    <field name="date_applied" />
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="job_application_action" model="ir.actions.act_window">
+        <field name="name">Job Applications</field>
+        <field name="res_model">job.application</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <menuitem
+        id="job_tracker_menu_root"
+        name="Job Tracker"
+        sequence="10" />
+
+    <menuitem
+        id="job_tracker_menu_applications"
+        name="Applications"
+        parent="job_tracker_menu_root"
+        action="job_application_action"
+        sequence="10" />
+
+</odoo>
