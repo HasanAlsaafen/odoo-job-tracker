@@ -27,16 +27,18 @@ A custom Odoo 17 module to track job applications throughout the hiring process.
 5. Search for "Job Tracker" and install
 
 ## Module Structure
-job_tracker/
-├── manifest.py
-├── init.py
-├── models/
-│   ├── init.py
-│   └── job_application.py
-├── views/
-│   └── job_application_views.xml
-└── security/
-└── ir.model.access.csv
+
+- `job_tracker/`
+  - `__manifest__.py`
+  - `__init__.py`
+  - `models/`
+    - `__init__.py`
+    - `job_application.py`
+  - `views/`
+    - `job_application_views.xml`
+  - `security/`
+    - `ir.model.access.csv`
+  - `README.md`
 
 ## Author
 
