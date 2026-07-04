@@ -42,4 +42,4 @@ A custom Odoo 17 module to track job applications throughout the hiring process.
 
 ## Author
 
-Hasan Alsaafen - [GitHub](https://github.com/Hasan2005-CS)
+Hasan Alsaafen - [GitHub](https://github.com/HasanAlsaafen)
